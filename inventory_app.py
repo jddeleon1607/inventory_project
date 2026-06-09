@@ -6,12 +6,23 @@ inventory = {
     "Palitaw": 6
 }
 
+LOW_STOCK_THRESHOLD = 5
+
+
+def check_low_stock(item):
+    """Print a low-stock alert if item is below threshold."""
+    if inventory[item] < LOW_STOCK_THRESHOLD:
+        print(f"LOW STOCK ALERT: Restock {item} soon!")
+
 
 def display_inventory():
     """Display all items and their stock quantities."""
     print("\n=== CURRENT INVENTORY ===")
     for item, quantity in inventory.items():
-        print(f"{item}: {quantity}")
+        if quantity < LOW_STOCK_THRESHOLD:
+            print(f"{item}: {quantity}  *** LOW STOCK ***")
+        else:
+            print(f"{item}: {quantity}")
     print()
 
 
@@ -24,6 +35,7 @@ def add_stock():
             quantity = int(input("Enter quantity to add: "))
             inventory[item] += quantity
             print(f"{quantity} units added to {item}.")
+            check_low_stock(item)
         except ValueError:
             print("Invalid input. Please enter a valid number.")
     else:
@@ -43,6 +55,7 @@ def remove_stock():
             else:
                 inventory[item] -= quantity
                 print(f"{quantity} units removed from {item}.")
+                check_low_stock(item)
         except ValueError:
             print("Invalid input. Please enter a valid number.")
     else:
